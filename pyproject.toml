@@ -1,0 +1,23 @@
+[project]
+name = "remove-click"
+version = "0.1.0"
+description = "Remove a known metronome click from rehearsal recordings"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "soundfile>=0.13",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: whole-command test, about half a minute (deselect with -m 'not slow')"]
+filterwarnings = ["ignore::DeprecationWarning:matplotlib.*"]
